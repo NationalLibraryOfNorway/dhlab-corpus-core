@@ -1,0 +1,29 @@
+{
+ "postings_dbs": [
+  "/data/arena/test_v1_0000_arena.db",
+  "/data/arena/test_v1_0001_arena.db",
+  "/data/arena/test_v1_0002_arena.db",
+  "/data/arena/test_v1_0003_arena.db",
+  "/data/arena/test_v1_0004_arena.db",
+  "/data/arena/test_v1_0005_arena.db"
+ ],
+ "arena_dbs": [
+  "/data/arena/test_v1_0000_arena.db",
+  "/data/arena/test_v1_0001_arena.db",
+  "/data/arena/test_v1_0002_arena.db",
+  "/data/arena/test_v1_0003_arena.db",
+  "/data/arena/test_v1_0004_arena.db",
+  "/data/arena/test_v1_0005_arena.db"
+ ],
+ "sidecar_dbs": [
+  "/data/arena/test_v1_0000_blk128.db",
+  "/data/arena/test_v1_0001_blk128.db",
+  "/data/arena/test_v1_0002_blk128.db",
+  "/data/arena/test_v1_0003_blk128.db",
+  "/data/arena/test_v1_0004_blk128.db",
+  "/data/arena/test_v1_0005_blk128.db"
+ ],
+ "words_db": "",
+ "ext_path": "/tmp/postings_native.so",
+ "default_schema": "unigrams"
+}
