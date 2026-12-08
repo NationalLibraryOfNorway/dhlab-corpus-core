@@ -66,7 +66,7 @@ paths = [f"/data/arena/{n}" for n in arenas]
 cfg = {"postings_dbs": paths, "arena_dbs": paths,
        "sidecar_dbs": [p.replace("_arena.db", "_blk128.db") for p in paths],
        "words_db": "", "ext_path": "/tmp/postings_native.so", "default_schema": "unigrams"}
-(run / "server" / "config.json").write_text(json.dumps(cfg, indent=1))
+(run / "server" / "config.json").write_text(json.dumps(cfg, indent=1) + "\n")
 print(f"{len(arenas)} shards")
 PY
 
