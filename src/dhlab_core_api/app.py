@@ -21,6 +21,7 @@ def make_app(config: Config | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        repository.check_database_dir()
         yield
         repository.close()
 
