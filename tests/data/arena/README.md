@@ -28,13 +28,12 @@ format versions and counts.
 
 - **Read them directly.** `sqlite3 test_v1_0001_arena.db "select * from meta"`. Positions and document lists are
   serialized Roaring bitmaps (`pyroaring.BitMap.deserialize`).
-- **Serve them** (inside the National Library, with the server image):
+- **Serve them** (inside the National Library, with the server image; needs docker):
   ```bash
-  docker run -d --name arena-test -e POSTINGS_CONFIG=/data/postings/config.json \
-    -e POSTINGS_QUERY_ENGINE=arena -e POSTINGS_METADATA_DB=/data/postings/corpus_meta.db \
-    -v "$PWD":/data/postings:ro -v "$PWD":/data/arena:ro -p 127.0.0.1:8199:8000 <registry>/<project>/backend-server:be4e455
+  IMAGE_REPO=<registry>/<project> bash scripts/arena_serve.sh      # 127.0.0.1:8199, interactive docs at /docs
   curl -s localhost:8199/near_query -H 'Content-Type: application/json' \
     -d '{"terms": ["Peer", "Gynt"], "window": 5, "mode": "count"}'
+  docker rm -f arena-test                                          # stop
   ```
 - **Expected answers** (useful as test fixtures): `Peer` near `Gynt` within 5 tokens gives 1074 pairs in 2 books;
   `/dispersion_stats` for `og` over the 9 books at chunk size 300 gives tf 4460 (hits in whole chunks); `/metadata` for 200000001 gives Christiania-Posten, 1852,
