@@ -1,5 +1,9 @@
-import pytest
+import shutil
 
+import pytest
+from fastapi.testclient import TestClient
+
+from dhlab_core_api.app import make_app
 from dhlab_core_api.config import Config
 
 V1_POST = ["build_corpus", "conc", "conccount", "urncolldist", "urncolldist_urn"]
@@ -30,3 +34,21 @@ def test_config_is_read_from_env_file(tmp_path, monkeypatch) -> None:
     monkeypatch.chdir(tmp_path)
     config = Config()
     assert (str(config.database_dir), config.max_workers, config.root_path) == ("/some/where", 3, "/dhlab")
+
+
+def test_startup_succeeds_with_test_database(config) -> None:
+    with TestClient(make_app(config)) as client:
+        assert client.get("/").status_code == 200
+
+
+def test_startup_fails_without_database_dir(tmp_path) -> None:
+    with pytest.raises(FileNotFoundError, match="does not exist"):
+        with TestClient(make_app(Config(database_dir=tmp_path / "missing"))):
+            pass
+
+
+def test_startup_names_missing_database_files(tmp_path, database_dir) -> None:
+    shutil.copy(database_dir / "urns.db", tmp_path)
+    with pytest.raises(FileNotFoundError, match="lacks metadata.db, grand_total.db"):
+        with TestClient(make_app(Config(database_dir=tmp_path))):
+            pass

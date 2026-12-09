@@ -148,6 +148,19 @@ class CorpusRepository:
     def close(self) -> None:
         self._executor.shutdown(wait=False, cancel_futures=True)
 
+    def check_database_dir(self) -> None:
+        """Raise ``FileNotFoundError`` unless the directory holds the collection's fixed database files.
+
+        Meant to run at startup, so that a misconfigured ``DATABASE_DIR`` stops the server with a clear
+        message instead of failing every request with a ``500``.
+        """
+        directory = self._database_dir.resolve()
+        if not directory.is_dir():
+            raise FileNotFoundError(f"Database directory {directory} does not exist (set DATABASE_DIR)")
+        missing = [name for name in (URNS_DB, METADATA_DB, GRAND_TOTAL_DB) if not (directory / name).is_file()]
+        if missing:
+            raise FileNotFoundError(f"Database directory {directory} lacks {', '.join(missing)} (set DATABASE_DIR)")
+
     # ------------------------------------------------------------------ plumbing
 
     def _uri(self, filename: str) -> str:
