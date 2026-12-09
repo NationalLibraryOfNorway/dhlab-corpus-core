@@ -70,3 +70,9 @@ a dhlabid gives the document type: 1 is books (`digibok`), 2 is newspapers (`dig
 the shards.
 
 We are using the following code to create the database: https://github.com/NationalLibraryOfNorway/dhlab-nb-fulltext-index/
+
+## The same documents as an arena
+
+`tests/data/arena` holds these documents built into the storage format of DH-lab's arena corpus engine (shards,
+text layer, column side and metadata), made with `scripts/arena_testdb.sh`. See `tests/data/arena/README.md`,
+which also has a handoff for agents working in this repository.
